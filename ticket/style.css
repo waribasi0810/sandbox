@@ -97,7 +97,7 @@ body {
     linear-gradient(35deg, transparent 46%, var(--paper-dark) 46% 54%, transparent 54%) 0 0 / 4cqw 4.6cqw,
     linear-gradient(-30deg, transparent 46%, #fff6 46% 54%, transparent 54%) 2cqw 2.3cqw / 4cqw 4.6cqw;
 }
-.stub .motto { position: relative; writing-mode: vertical-rl; font-size: 2.4cqw; font-weight: 700; letter-spacing: .3cqw; white-space: nowrap; }
+.stub .motto { position: relative; writing-mode: vertical-rl; text-orientation: sideways; font-size: 2.4cqw; font-weight: 700; letter-spacing: .3cqw; white-space: nowrap; }
 .stub .date {
   position: relative; writing-mode: vertical-rl;
   background: var(--field); border: .3cqw solid var(--ink); border-radius: .6cqw;
