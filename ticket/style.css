@@ -1,0 +1,117 @@
+:root {
+  --bg: #f1ece7;
+  --paper: #f8cdbf;        /* JSでランダムに差し替え */
+  --paper-dark: #efb3a2;
+  --ink: #5b4646;
+  --field: #fffdfb;
+  --hint: #8a7a74;
+  --hole-r: .55cqw;        /* ミシン線の穴の半径 */
+  --hole-gap: 2.2cqw;      /* 穴の間隔（script.js と合わせる） */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #262120; --hint: #b5a7a1; }
+}
+:root[data-theme="dark"] { --bg: #262120; --hint: #b5a7a1; }
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Zen Maru Gothic", sans-serif;
+  overflow: hidden;
+  padding: 16px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.stage { width: min(100%, 580px); container-type: inline-size; }
+.ticket { display: flex; height: 44cqw; position: relative; }
+
+/* ===== 紙 ===== */
+.paper {
+  height: 100%;
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .28 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  transition: background-color .4s;
+}
+
+/* ===== 本体 ===== */
+.main-wrap { width: 71cqw; height: 100%; filter: drop-shadow(0 .4cqw .6cqw rgba(80,40,30,.18)); }
+.main {
+  padding: 4cqw 3.6cqw 3cqw 4.4cqw;
+  display: flex; flex-direction: column; gap: 1.6cqw;
+  clip-path: polygon(0 3cqw, 3cqw 0, 100% 0, 100% 100%, 0 100%);
+  /* 右端に半円の穴 */
+  -webkit-mask: radial-gradient(circle at 100% 50%, #0000 var(--hole-r), #000 calc(var(--hole-r) + .5px)) 0 0 / 100% var(--hole-gap) repeat-y;
+          mask: radial-gradient(circle at 100% 50%, #0000 var(--hole-r), #000 calc(var(--hole-r) + .5px)) 0 0 / 100% var(--hole-gap) repeat-y;
+}
+.title {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 5.2cqw; letter-spacing: .4cqw; text-align: center; white-space: nowrap;
+  color: var(--paper); line-height: 1; margin-bottom: .6cqw;
+  -webkit-text-stroke: .35cqw var(--ink); paint-order: stroke fill;
+  text-shadow: .45cqw .45cqw 0 var(--ink);
+  transition: color .4s;
+}
+.row { display: flex; gap: 1cqw; align-items: stretch; }
+.label {
+  flex: none; width: 10cqw; border: .3cqw solid var(--ink); border-radius: .6cqw;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 1.7cqw; font-weight: 700; letter-spacing: .15cqw; line-height: 1.1;
+}
+.label small { font-size: 1.1cqw; font-weight: 500; letter-spacing: 0; }
+.ico { width: 3cqw; height: 2.2cqw; border: .3cqw solid var(--ink); border-radius: .5cqw; margin-bottom: .4cqw; }
+.field {
+  flex: 1; min-width: 0; background: var(--field); border: .3cqw solid var(--ink); border-radius: .6cqw;
+  display: flex; align-items: center; padding: 0 2cqw;
+  font-family: "Yomogi", cursive; color: #2f2a2a;
+}
+.row.name .field { font-size: 4.4cqw; height: 9cqw; }
+.row.sub .field { font-size: 2.3cqw; height: 7.5cqw; padding: 0 1.2cqw; line-height: 1.2; }
+.row.sub .date-field { flex: 1.2; white-space: nowrap; justify-content: center; }
+
+/* ===== 半券 ===== */
+.stub-wrap {
+  width: 27cqw; height: 100%; position: relative; z-index: 2;
+  filter: drop-shadow(0 .4cqw .6cqw rgba(80,40,30,.22));
+  touch-action: none; cursor: grab;
+  will-change: transform;
+}
+.stub-wrap.grabbing { cursor: grabbing; }
+.stub {
+  position: relative;
+  clip-path: polygon(0 0, calc(100% - 3cqw) 0, 100% 2.4cqw, calc(100% - 1.2cqw) 5cqw, 100% 7cqw, 100% calc(100% - 7cqw), calc(100% - 1.2cqw) calc(100% - 5cqw), 100% calc(100% - 2.4cqw), calc(100% - 3cqw) 100%, 0 100%);
+  /* 左端に半円の穴（本体の穴と合わさって丸になる） */
+  -webkit-mask: radial-gradient(circle at 0 50%, #0000 var(--hole-r), #000 calc(var(--hole-r) + .5px)) 0 0 / 100% var(--hole-gap) repeat-y;
+          mask: radial-gradient(circle at 0 50%, #0000 var(--hole-r), #000 calc(var(--hole-r) + .5px)) 0 0 / 100% var(--hole-gap) repeat-y;
+  display: flex; align-items: center; justify-content: center; gap: 1.6cqw;
+  padding: 3cqw 2cqw;
+}
+.stub::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .3;
+  background:
+    linear-gradient(35deg, transparent 46%, var(--paper-dark) 46% 54%, transparent 54%) 0 0 / 4cqw 4.6cqw,
+    linear-gradient(-30deg, transparent 46%, #fff6 46% 54%, transparent 54%) 2cqw 2.3cqw / 4cqw 4.6cqw;
+}
+.stub .motto { position: relative; writing-mode: vertical-rl; font-size: 1.6cqw; font-style: italic; letter-spacing: .15cqw; }
+.stub .date {
+  position: relative; writing-mode: vertical-rl;
+  background: var(--field); border: .3cqw solid var(--ink); border-radius: .6cqw;
+  height: 100%; width: 8cqw; display: flex; align-items: center; justify-content: center;
+  font-family: "Yomogi", cursive; font-size: 3.2cqw; color: #2f2a2a; letter-spacing: .2cqw;
+}
+.stub .day { position: relative; writing-mode: vertical-rl; font-size: 1.2cqw; font-weight: 700; letter-spacing: .1cqw; }
+
+/* ===== 下の文字とボタン ===== */
+.hint { margin-top: 5cqw; text-align: center; font-size: clamp(12px, 2.6cqw, 15px); color: var(--hint); min-height: 1.5em; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 2cqw; }
+.btn {
+  padding: .6em 1.2em; border-radius: 999px;
+  border: 1.5px solid var(--hint); background: transparent; color: var(--hint);
+  font: inherit; font-size: 14px; cursor: pointer;
+}
+.btn[hidden] { display: none; }

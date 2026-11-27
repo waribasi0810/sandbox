@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tear-off Ticket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yomogi&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="ticket">
+    <div class="main-wrap">
+      <div class="main paper">
+        <div class="title">TICKET FOR YOU</div>
+        <div class="row name">
+          <div class="label"><span class="ico"></span>NAME<small>なまえ</small></div>
+          <div class="field">おしゃれランチ券</div>
+        </div>
+        <div class="row sub">
+          <div class="label"><span class="ico"></span>DATE<small>有効期限</small></div>
+          <div class="field date-field"><span id="expire"></span>&nbsp;まで</div>
+          <div class="label"><span class="ico"></span>TYPE<small>種類</small></div>
+          <div class="field">もちろん私の<br>おごりです!!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stub-wrap" id="stub">
+      <div class="stub paper">
+        <div class="motto">\ Let's enjoy this time! /</div>
+        <div class="date" id="today"></div>
+        <div class="day">ON THE DAY</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="hint" id="hint">右の半券をつまんで、右下へ引っぱってみてね</p>
+  <div class="buttons">
+    <button id="sound" class="btn">🔇 タップで音をオン</button>
+    <button id="color" class="btn">色をかえる</button>
+    <button id="reset" class="btn" hidden>もう一度</button>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
