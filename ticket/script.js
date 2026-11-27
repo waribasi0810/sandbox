@@ -15,6 +15,9 @@
   // 有効期限：今年の年末 yy/MM/dd
   document.getElementById('expire').textContent = `${String(now.getFullYear()).slice(-2)}/12/31`;
 
+  // 半券にも NAME と同じ文言を表示
+  document.getElementById('stub-name').textContent = document.getElementById('name').textContent;
+
   /* ===== 色 ===== */
   const palettes = [
     ['#f8cdbf', '#efb3a2'], // ピンク
