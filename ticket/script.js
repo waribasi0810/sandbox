@@ -7,13 +7,12 @@
   const soundBtn = document.getElementById('sound');
 
   /* ===== 日付 ===== */
+  // 有効期限：今年の年末。本体は yy/MM/dd、半券は yyyy/MM/dd で同じ日付を表示
   const pad = n => String(n).padStart(2, '0');
-  const now = new Date();
-  // 半券：今日の日付 yyyy/MM/dd
-  document.getElementById('today').textContent =
-    `${now.getFullYear()}/${pad(now.getMonth() + 1)}/${pad(now.getDate())}`;
-  // 有効期限：今年の年末 yy/MM/dd
-  document.getElementById('expire').textContent = `${String(now.getFullYear()).slice(-2)}/12/31`;
+  const expire = new Date(new Date().getFullYear(), 11, 31);
+  const y = expire.getFullYear(), m = pad(expire.getMonth() + 1), d = pad(expire.getDate());
+  document.getElementById('expire').textContent = `${String(y).slice(-2)}/${m}/${d}`;
+  document.getElementById('today').textContent = `${y}/${m}/${d}\u00a0まで`;
 
   // 半券にも NAME と同じ文言を表示
   document.getElementById('stub-name').textContent = document.getElementById('name').textContent;
